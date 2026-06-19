@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 p-5" style="border-radius: 24px;">
+            
+            <div class="text-center mb-5">
+                <span class="badge rounded-pill bg-{{ advice.color }} px-4 py-2 mb-3 text-uppercase fw-bold">
+                    {{ risk }} Risk
+                </span>
+                <h1 class="display-4 fw-bold">{{ risk }} Risk Detected</h1>
+                <h3 class="text-muted">Burnout Score: {{ score }}</h3>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 h-100" style="background: #f8fafc; border-left: 5px solid #6366f1;">
+                        <h5 class="fw-bold mb-2">💡 Professional Tip</h5>
+                        <p class="text-secondary">{{ advice.tips }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 h-100" style="background: #f0fdf4; border-left: 5px solid #22c55e;">
+                        <h5 class="fw-bold mb-2">🧘 Recreational Activity</h5>
+                        <p class="text-secondary">{{ advice.act }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 d-flex gap-3">
+                <a href="/dashboard/" class="btn btn-primary flex-grow-1 py-3 fw-bold" style="border-radius:12px; background: #6366f1; border:none;">
+                    View Tracker 📈
+                </a>
+                <a href="/" class="btn btn-outline-secondary px-4 py-3 fw-bold" style="border-radius:12px;">
+                    Retest
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

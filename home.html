@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card p-5 shadow-sm border-0" style="border-radius: 20px;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Burnout Insight Engine 🚀</h2>
+                <p class="text-muted">Enter your daily metrics to analyze your wellness status.</p>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">😴 Sleep Duration</label>
+                        <input type="number" step="0.1" name="sleep" class="form-control form-control-lg" placeholder="Hours" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">📱 Screen Time</label>
+                        <input type="number" step="0.1" name="screen" class="form-control form-control-lg" placeholder="Hours" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">💼 Work Duration</label>
+                        <input type="number" step="0.1" name="work" class="form-control form-control-lg" placeholder="Hours" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">😣 Stress Level (1-10)</label>
+                        <input type="number" name="stress" min="1" max="10" class="form-control form-control-lg" placeholder="1 is calm, 10 is high" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">⚡ Energy Level (1-10)</label>
+                        <input type="range" name="energy" class="form-range" min="1" max="10" step="1">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Exhausted</span>
+                            <span>Moderate</span>
+                            <span>Full Energy</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">😊 Current Mood</label>
+                        <select name="mood" class="form-select form-select-lg">
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-lg mt-5 py-3 fw-bold" style="background: #6366f1; border: none; border-radius: 12px;">
+                    Generate Professional Insights 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
